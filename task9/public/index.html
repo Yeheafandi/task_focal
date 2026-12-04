@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="Discover your next drive with AutoVault. Browse, compare, and book a test drive.">
+  <title>AutoVault — Find your next drive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="announcement"><span class="announcement-dot"></span> A better way to find the car that feels like you.</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="AutoVault home">
+      <span class="brand-mark">A</span><span>Auto<span class="brand-light">Vault</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#inventory">Inventory</a>
+      <a href="#featured">Featured</a>
+      <a href="#customer-area" id="customer-nav" hidden>My test drives</a>
+      <a href="#admin-area" id="admin-nav" hidden>Admin</a>
+    </nav>
+    <div class="header-actions">
+      <span class="user-label" id="user-label" hidden></span>
+      <button class="button button-outline button-small" id="auth-open">Sign in</button>
+      <button class="button button-dark button-small" id="logout-button" hidden>Sign out</button>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT CHAPTER STARTS HERE</p>
+        <h1>Find the car<br>that <span>moves you.</span></h1>
+        <p class="hero-description">A considered collection of standout cars, honest details, and an easier way to get behind the wheel.</p>
+        <div class="hero-actions">
+          <a class="button button-accent" href="#inventory">Explore inventory <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#featured">Discover featured cars <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-proof">
+          <span class="proof-stars" aria-label="Five stars">★★★★★</span>
+          <span>Curated cars. Confidence built in.</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-sun"></div>
+        <div class="hero-car">
+          <div class="car-glass"></div>
+          <div class="car-body"></div>
+          <div class="car-lower"></div>
+          <div class="car-wheel wheel-left"><span></span></div>
+          <div class="car-wheel wheel-right"><span></span></div>
+          <div class="car-light"></div>
+        </div>
+        <div class="hero-caption"><span class="caption-line"></span><span>DRIVE YOUR OWN WAY</span></div>
+        <div class="hero-index">01 <span>/</span> 04</div>
+      </div>
+      <div class="hero-bottom">
+        <span>BUILT FOR THE ROAD AHEAD</span>
+        <span class="scroll-cue">SCROLL TO EXPLORE <span>↓</span></span>
+      </div>
+    </section>
+
+    <section class="section featured-section" id="featured">
+      <div class="section-heading">
+        <div><p class="eyebrow">HANDPICKED FOR YOU</p><h2>In the <span>spotlight.</span></h2></div>
+        <a class="text-link" href="#inventory">View all cars <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="car-grid featured-grid" id="featured-cars">
+        <div class="loading-card">Loading featured cars…</div>
+      </div>
+    </section>
+
+    <section class="section inventory-section" id="inventory">
+      <div class="section-heading inventory-heading">
+        <div><p class="eyebrow">THE COLLECTION</p><h2>Find your <span>fit.</span></h2></div>
+        <p class="section-note">The right car is out there. Let's find it.</p>
+      </div>
+      <form class="filter-panel" id="filter-form">
+        <label class="filter-search"><span class="field-label">Search</span><span class="search-wrap"><span aria-hidden="true">⌕</span><input name="search" type="search" placeholder="Brand, model or keyword"></span></label>
+        <label><span class="field-label">Brand</span><input name="brand" type="text" placeholder="Any brand"></label>
+        <label><span class="field-label">Condition</span><select name="condition"><option value="">All conditions</option><option>New</option><option>Used</option></select></label>
+        <label><span class="field-label">Fuel</span><select name="fuelType"><option value="">Any fuel</option><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select></label>
+        <label><span class="field-label">Transmission</span><select name="transmission"><option value="">Any transmission</option><option>Automatic</option><option>Manual</option></select></label>
+        <label><span class="field-label">Min price</span><input name="minPrice" type="number" min="0" placeholder="$ Min"></label>
+        <label><span class="field-label">Max price</span><input name="maxPrice" type="number" min="0" placeholder="$ Max"></label>
+        <label><span class="field-label">Sort by</span><select name="sort"><option value="newest">Latest arrivals</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option></select></label>
+        <button class="button button-dark filter-submit" type="submit">Find cars <span aria-hidden="true">↗</span></button>
+        <button class="filter-reset" id="filter-reset" type="button">Clear filters</button>
+      </form>
+      <div class="results-bar"><p id="results-count">Loading inventory…</p><span>Prices shown in USD</span></div>
+      <div class="car-grid" id="car-list"></div>
+      <div class="pagination" id="pagination"></div>
+    </section>
+
+    <section class="section customer-section" id="customer-area" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR AUTOVAULT</p><h2>Your drive, <span>your way.</span></h2></div>
+        <span class="role-pill" id="customer-role"></span>
+      </div>
+      <div class="customer-layout">
+        <form class="panel profile-form" id="profile-form">
+          <div class="panel-heading"><div><p class="eyebrow">ACCOUNT DETAILS</p><h3>Your profile</h3></div><span class="panel-icon">✳</span></div>
+          <label>Full name<input name="name" required maxlength="100"></label>
+          <label>Email address<input name="email" type="email" disabled></label>
+          <label>Phone<input name="phone" type="tel" placeholder="Add your phone"></label>
+          <label>Avatar image URL<input name="avatar" type="url" placeholder="https://…"></label>
+          <button class="button button-dark" type="submit">Save profile</button>
+        </form>
+        <div class="panel drives-panel">
+          <div class="panel-heading"><div><p class="eyebrow">UP NEXT</p><h3>Test drive requests</h3></div><button class="button button-outline button-small" id="refresh-drives" type="button">Refresh</button></div>
+          <div class="drive-list" id="my-drives"><p class="empty-state">Loading your requests…</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section admin-section" id="admin-area" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">SHOWROOM CONTROL</p><h2>The <span>dashboard.</span></h2></div>
+        <span class="role-pill role-admin">ADMIN ACCESS</span>
+      </div>
+      <div class="stats-grid" id="admin-stats">
+        <div class="stat-card"><span>Cars in stock</span><strong>—</strong></div>
+        <div class="stat-card"><span>Registered customers</span><strong>—</strong></div>
+        <div class="stat-card"><span>Pending test drives</span><strong>—</strong></div>
+      </div>
+      <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+        <button class="admin-tab active" data-admin-tab="vehicles" role="tab" aria-selected="true">Vehicles</button>
+        <button class="admin-tab" data-admin-tab="bookings" role="tab" aria-selected="false">Test drives</button>
+        <button class="admin-tab" data-admin-tab="users" role="tab" aria-selected="false">Customers</button>
+      </div>
+      <div class="admin-panel active" id="admin-vehicles" data-admin-panel="vehicles">
+        <div class="admin-panel-heading"><div><h3>Inventory management</h3><p>Keep your showroom up to date.</p></div><button class="button button-accent" id="add-car-button" type="button">Add a vehicle <span>＋</span></button></div>
+        <div class="admin-car-list" id="admin-car-list"><p class="empty-state">Loading inventory…</p></div>
+      </div>
+      <div class="admin-panel" id="admin-bookings" data-admin-panel="bookings" hidden>
+        <div class="admin-panel-heading"><div><h3>Test drive requests</h3><p>Review and update customer appointments.</p></div><button class="button button-outline button-small" id="refresh-admin-drives" type="button">Refresh</button></div>
+        <div class="admin-drive-list" id="admin-drive-list"><p class="empty-state">Loading requests…</p></div>
+      </div>
+      <div class="admin-panel" id="admin-users" data-admin-panel="users" hidden>
+        <div class="admin-panel-heading"><div><h3>Customers</h3><p>Registered AutoVault customers.</p></div><button class="button button-outline button-small" id="refresh-users" type="button">Refresh</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th></tr></thead><tbody id="user-list"><tr><td colspan="4" class="empty-state">Loading customers…</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="closing-banner">
+      <div><p class="eyebrow">YOUR NEXT DRIVE IS CLOSER THAN YOU THINK</p><h2>Let's get you <span>moving.</span></h2></div>
+      <a class="button button-accent" href="#inventory">Browse the collection <span aria-hidden="true">↗</span></a>
+      <div class="banner-decoration" aria-hidden="true">AV</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark">A</span><span>Auto<span class="brand-light">Vault</span></span></a>
+    <p>Thoughtful cars. Better journeys.</p>
+    <span>© <span id="current-year"></span> AutoVault</span>
+  </footer>
+
+  <dialog class="modal" id="auth-dialog">
+    <form class="modal-shell" id="auth-form">
+      <button class="modal-close" type="button" data-close-dialog aria-label="Close">×</button>
+      <p class="eyebrow" id="auth-eyebrow">WELCOME BACK</p>
+      <h2 id="auth-title">Good to see you.</h2>
+      <p class="modal-copy" id="auth-copy">Sign in to manage your AutoVault experience.</p>
+      <div class="auth-fields">
+        <label class="signup-only" hidden>Full name<input name="name" maxlength="100" autocomplete="name"></label>
+        <label>Email address<input name="email" type="email" required autocomplete="email"></label>
+        <label class="signup-only" hidden>Phone <span class="optional">(optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
+        <label>Password<input name="password" type="password" required minlength="6" autocomplete="current-password"></label>
+      </div>
+      <p class="form-error" id="auth-error" role="alert"></p>
+      <button class="button button-accent modal-submit" id="auth-submit" type="submit">Sign in <span>↗</span></button>
+      <p class="auth-switch"><span id="auth-switch-copy">New to AutoVault?</span> <button type="button" id="auth-switch">Create an account</button></p>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="car-detail-dialog">
+    <div class="modal-shell detail-shell">
+      <button class="modal-close" type="button" data-close-dialog aria-label="Close">×</button>
+      <div id="car-detail-content"><p class="empty-state">Loading vehicle details…</p></div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="car-editor-dialog">
+    <form class="modal-shell editor-shell" id="car-editor-form">
+      <button class="modal-close" type="button" data-close-dialog aria-label="Close">×</button>
+      <p class="eyebrow">SHOWROOM INVENTORY</p>
+      <h2 id="car-editor-title">Add a vehicle</h2>
+      <input type="hidden" name="id">
+      <div class="editor-grid">
+        <label>Brand<input name="brand" required maxlength="60"></label>
+        <label>Model<input name="model" required maxlength="80"></label>
+        <label>Year<input name="year" type="number" min="1990" required></label>
+        <label>Price (USD)<input name="price" type="number" min="0" step="0.01" required></label>
+        <label>Mileage (km)<input name="mileage" type="number" min="0" required></label>
+        <label>Fuel type<select name="fuelType"><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select></label>
+        <label>Transmission<select name="transmission"><option>Automatic</option><option>Manual</option></select></label>
+        <label>Condition<select name="condition"><option>New</option><option>Used</option></select></label>
+        <label>Color<input name="color" maxlength="50"></label>
+        <label>Engine<input name="engine" maxlength="80"></label>
+        <label>Horsepower<input name="horsepower" type="number" min="0"></label>
+        <label>Seats<input name="seats" type="number" min="1"></label>
+        <label class="editor-wide">Image URLs <span class="optional">(comma separated)</span><input name="images" placeholder="https://…"></label>
+        <label class="editor-wide">Description<textarea name="description" rows="3"></textarea></label>
+      </div>
+      <div class="editor-checks">
+        <label class="check-label"><input name="isAvailable" type="checkbox" checked> Available</label>
+        <label class="check-label"><input name="isFeatured" type="checkbox"> Featured</label>
+      </div>
+      <p class="form-error" id="car-editor-error" role="alert"></p>
+      <button class="button button-accent modal-submit" type="submit">Save vehicle <span>↗</span></button>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
