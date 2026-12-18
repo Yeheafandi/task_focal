@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#18203A">
+    <meta name="description" content="A shared photo board that updates live for everyone who has it open.">
+    <title>DropLive</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318203A'/%3E%3Cpath d='M16 5c4.4 5.6 7.8 9.9 7.8 13.9a7.8 7.8 0 0 1-15.6 0C8.2 14.9 11.6 10.6 16 5z' fill='%23FFC83D'/%3E%3Ccircle cx='16' cy='19' r='2.8' fill='%2318203A'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip-link" href="#board">Skip to the board</a>
+
+    <div class="app" id="app">
+        <!-- Darkroom rail: brand, upload, quote, live feed -->
+        <aside class="rail" aria-label="Upload and live activity">
+            <div class="rail-inner">
+                <header class="brand">
+                    <h1 class="wordmark">
+                        <svg class="wordmark-mark" viewBox="0 0 32 32" aria-hidden="true">
+                            <path d="M16 3c5 6.3 8.8 11.2 8.8 15.7a8.8 8.8 0 0 1-17.6 0C7.2 14.2 11 9.3 16 3z" fill="currentColor"/>
+                            <circle cx="16" cy="18.8" r="3.1" fill="#18203A"/>
+                        </svg>
+                        DropLive
+                    </h1>
+                    <div class="presence" id="presence" aria-live="polite">
+                        <span class="presence-dot" aria-hidden="true"></span>
+                        <span class="presence-live"><strong id="online-count">0</strong> <span id="online-label">online</span></span>
+                        <span class="presence-offline">Reconnecting…</span>
+                    </div>
+                </header>
+
+                <section class="rail-section rail-upload" aria-labelledby="upload-heading">
+                    <h2 id="upload-heading" class="rail-heading">Add a photo</h2>
+
+                    <form id="upload-form" class="upload" novalidate>
+                        <div class="dropzone" id="dropzone">
+                            <label class="dropzone-label" for="file">
+                                <input type="file" id="file" class="visually-hidden" accept="image/jpeg,image/png,image/webp">
+                                <span class="dropzone-empty">
+                                    <svg class="dropzone-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="7" y="11" width="34" height="28" rx="3"/>
+                                        <path d="M7 32l9-8 7 6 6-5 12 9"/>
+                                        <circle cx="31" cy="19" r="3"/>
+                                        <path class="dropzone-arrow" d="M24 2v12M19.5 9.5L24 14l4.5-4.5"/>
+                                    </svg>
+                                    <strong class="only-pointer">Drop a photo here</strong>
+                                    <span class="only-pointer">or <span class="link-like">browse your files</span></span>
+                                    <strong class="only-touch">Tap to choose a photo</strong>
+                                    <small>JPEG, PNG or WebP, up to 5 MB</small>
+                                </span>
+                                <img id="preview" class="dropzone-preview" alt="Preview of the selected photo">
+                            </label>
+                            <div class="dropzone-file">
+                                <div class="dropzone-file-text">
+                                    <span id="file-name" class="file-name"></span>
+                                    <span id="file-size" class="file-size"></span>
+                                </div>
+                                <button type="button" id="file-clear" class="icon-btn icon-btn-film" aria-label="Remove selected photo" title="Remove photo">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="title">Title</label>
+                            <input type="text" id="title" placeholder="Give it a name" maxlength="80" autocomplete="off" required>
+                            <span id="title-count" class="field-count" aria-hidden="true">0/80</span>
+                        </div>
+
+                        <div class="field">
+                            <label for="description">Description <span class="optional">(optional)</span></label>
+                            <textarea id="description" placeholder="What's in the picture?" rows="2"></textarea>
+                        </div>
+
+                        <button type="submit" id="upload-btn" class="btn btn-primary btn-block">
+                            <span class="btn-progress" aria-hidden="true"></span>
+                            <span id="upload-label">Upload photo</span>
+                        </button>
+                        <p id="form-msg" class="msg" role="status"></p>
+                    </form>
+                </section>
+
+                <section class="rail-section rail-quote" aria-labelledby="quote-heading">
+                    <h2 id="quote-heading" class="rail-heading">Quote of the moment</h2>
+                    <figure class="quote" id="quote">
+                        <svg class="quote-mark" viewBox="0 0 32 24" aria-hidden="true"><path fill="currentColor" d="M0 24V14C0 6 4 1.5 12 0l1.5 3C8.6 4.6 6.6 7.5 6.5 11H12v13H0zm18 0V14c0-8 4-12.5 12-14l1.5 3c-4.9 1.6-6.9 4.5-7 8H30v13H18z"/></svg>
+                        <blockquote id="quote-text" class="quote-text">Finding a quote…</blockquote>
+                        <figcaption id="quote-author" class="quote-author"></figcaption>
+                    </figure>
+                    <div class="quote-foot">
+                        <button type="button" id="quote-btn" class="btn btn-ghost btn-small">
+                            <svg class="spin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+                            New quote
+                        </button>
+                        <small class="credit">Quotes from <a href="https://zenquotes.io/" target="_blank" rel="noopener">ZenQuotes API</a></small>
+                    </div>
+                </section>
+
+                <section class="rail-section rail-activity" aria-labelledby="activity-heading">
+                    <h2 id="activity-heading" class="rail-heading">Live activity</h2>
+                    <ul id="activity" class="activity" aria-live="polite"></ul>
+                    <p id="activity-empty" class="activity-empty">Uploads, edits and deletes from everyone on the board show up here as they happen.</p>
+                </section>
+            </div>
+            <div class="sprockets" aria-hidden="true"></div>
+        </aside>
+
+        <!-- Light table: the shared board -->
+        <main id="board" class="table" tabindex="-1">
+            <div class="table-head">
+                <div>
+                    <h2 class="table-title">The board</h2>
+                    <p id="board-count" class="board-count">Loading photos…</p>
+                </div>
+                <p class="table-hint">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5"/><path d="M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></svg>
+                    Drag a photo anywhere on the page to add it
+                </p>
+            </div>
+
+            <div id="skeleton" class="gallery" aria-hidden="true">
+                <div class="print skeleton" style="--tilt:-1.2deg"><div class="print-photo"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+                <div class="print skeleton" style="--tilt:1.4deg"><div class="print-photo"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+                <div class="print skeleton" style="--tilt:-0.6deg"><div class="print-photo"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+                <div class="print skeleton" style="--tilt:0.9deg"><div class="print-photo"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+            </div>
+
+            <div id="gallery" class="gallery"></div>
+
+            <div id="empty" class="empty" hidden>
+                <svg class="empty-art" viewBox="0 0 160 120" fill="none" aria-hidden="true">
+                    <rect x="22" y="22" width="62" height="78" rx="3" transform="rotate(-8 53 61)" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>
+                    <rect x="76" y="18" width="62" height="78" rx="3" transform="rotate(7 107 57)" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>
+                    <rect x="48" y="30" width="64" height="80" rx="3" fill="#fff" stroke="currentColor" stroke-width="2"/>
+                    <path d="M80 56v26M70 66l10-10 10 10" stroke="#3346E8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h3>The board is empty</h3>
+                <p>Add the first photo and everyone who has DropLive open sees it at once.</p>
+                <button type="button" id="empty-pick" class="btn btn-ink">Choose a photo</button>
+            </div>
+
+            <div id="board-error" class="empty" hidden>
+                <h3>The board couldn't load</h3>
+                <p id="board-error-msg">Check that the server is running, then try again.</p>
+                <button type="button" id="board-retry" class="btn btn-ink">Try again</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Full-page drop target -->
+    <div id="drop-overlay" class="drop-overlay" aria-hidden="true">
+        <div class="drop-overlay-frame">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 6v24M15 21l9 9 9-9"/>
+                <path d="M8 30v6a6 6 0 0 0 6 6h20a6 6 0 0 0 6-6v-6"/>
+            </svg>
+            <strong id="drop-overlay-title">Release to add this photo</strong>
+            <span>It goes straight into the upload form.</span>
+        </div>
+    </div>
+
+    <!-- Photo viewer -->
+    <dialog id="viewer" class="dialog viewer" aria-labelledby="viewer-title">
+        <div class="viewer-body">
+            <figure class="viewer-figure">
+                <img id="viewer-img" alt="">
+            </figure>
+            <div class="viewer-info">
+                <h2 id="viewer-title"></h2>
+                <time id="viewer-time" class="viewer-time"></time>
+                <p id="viewer-desc" class="viewer-desc"></p>
+                <blockquote id="viewer-quote" class="viewer-quote">
+                    <p id="viewer-quote-text"></p>
+                    <cite id="viewer-quote-author"></cite>
+                </blockquote>
+                <div class="viewer-actions">
+                    <button type="button" id="viewer-edit" class="btn btn-quiet">Edit</button>
+                    <button type="button" id="viewer-delete" class="btn btn-danger-quiet">Delete</button>
+                </div>
+            </div>
+            <button type="button" id="viewer-close" class="icon-btn viewer-close" aria-label="Close viewer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+    </dialog>
+
+    <!-- Edit -->
+    <dialog id="edit-dialog" class="dialog" aria-labelledby="edit-heading">
+        <form id="edit-form" class="dialog-body" novalidate>
+            <div class="dialog-head">
+                <div class="edit-thumb"><img id="edit-thumb" alt=""></div>
+                <div>
+                    <h2 id="edit-heading">Edit photo</h2>
+                    <p class="dialog-sub">Changes show up for everyone right away.</p>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="edit-title">Title</label>
+                <input type="text" id="edit-title" placeholder="Title" maxlength="80" autocomplete="off" required>
+            </div>
+
+            <div class="field">
+                <label for="edit-description">Description</label>
+                <textarea id="edit-description" placeholder="What's in the picture?" rows="3"></textarea>
+            </div>
+
+            <div class="replace">
+                <label class="btn btn-quiet btn-small replace-btn">
+                    <input type="file" id="edit-file" class="visually-hidden" accept="image/jpeg,image/png,image/webp">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+                    Replace image
+                </label>
+                <span id="edit-file-name" class="replace-name">Keeping the current image</span>
+            </div>
+
+            <p id="edit-msg" class="msg" role="status"></p>
+
+            <div class="dialog-actions">
+                <button type="button" id="edit-cancel" class="btn btn-quiet">Cancel</button>
+                <button type="submit" id="edit-save" class="btn btn-ink">Save changes</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Delete confirmation -->
+    <dialog id="confirm-dialog" class="dialog dialog-small" aria-labelledby="confirm-heading">
+        <div class="dialog-body confirm">
+            <div class="confirm-thumb"><img id="confirm-thumb" alt=""></div>
+            <h2 id="confirm-heading">Delete “<span id="confirm-name"></span>”?</h2>
+            <p class="dialog-sub">It disappears from the board for everyone and the file is removed from storage. This can't be undone.</p>
+            <div class="dialog-actions">
+                <button type="button" id="confirm-cancel" class="btn btn-quiet" autofocus>Keep photo</button>
+                <button type="button" id="confirm-ok" class="btn btn-danger">Delete photo</button>
+            </div>
+        </div>
+    </dialog>
+
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
